@@ -1,6 +1,36 @@
 <script>
-  /* Links to other sites open in a new tab, so posts written in Pages CMS need no extra markup. */
-  document.querySelectorAll('.prose a[href^="http"]').forEach(function (a) {
-    if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
-  });
+  (function () {
+    /* A paragraph that is only a YouTube URL becomes a player: cover image + pixel play button,
+       and the real (privacy-enhanced) YouTube player loads only after a click. */
+    var YT = /^https?:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})([^\s]*)$/;
+    document.querySelectorAll('.prose p').forEach(function (p) {
+      var txt = p.textContent.trim(), m = txt.match(YT);
+      if (!m || p.querySelector('img')) return;
+      var id = m[1], t = (m[2].match(/[?&]t=(\d+)/) || [])[1];
+      var box = document.createElement('div');
+      box.className = 'yt';
+      box.innerHTML =
+        '<button type="button" class="yt-play" aria-label="播放 YouTube 影片">' +
+          '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">' +
+          '<span class="yt-btn"><svg class="px" width="22" height="22" viewBox="0 0 11 11" aria-hidden="true">' +
+            '<rect x="3" y="1" width="2" height="9" fill="currentColor"/><rect x="5" y="2" width="2" height="7" fill="currentColor"/>' +
+            '<rect x="7" y="3" width="2" height="5" fill="currentColor"/><rect x="9" y="4" width="1" height="3" fill="currentColor"/></svg></span>' +
+        '</button>' +
+        '<a class="yt-src" href="' + txt.replace(/"/g, '&quot;') + '">在 YouTube 開啟</a>';
+      box.querySelector('.yt-play').addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' + (t ? '&start=' + t : '');
+        f.title = 'YouTube 影片';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        this.replaceWith(f);
+      });
+      p.replaceWith(box);
+    });
+
+    /* Links to other sites open in a new tab, so posts written in Pages CMS need no extra markup. */
+    document.querySelectorAll('.prose a[href^="http"]').forEach(function (a) {
+      if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+  })();
 </script>

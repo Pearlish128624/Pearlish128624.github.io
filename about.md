@@ -21,7 +21,7 @@ book_text:
 在這邊再次感謝作者 @0z5a，因為他的作品，我才有了這個想法，也才有了這個網站。你可以在這裡看到他的作品
 [https://0z5a.github.io/](https://0z5a.github.io/){:target="_blank" rel="noopener"} (滑動式的做法很大的採用了對方的設計) 對方的精神哲學真的很酷！
 
-另外首頁的美術我是透過了我自己經常玩的幾款像素遊戲摸索出來的。每一款都是值得我推薦給大家的好遊戲跟好故事。特別想推薦的是 [Unreal Life](https://store.steampowered.com/app/1335560/?l=tchinese){:target="_blank" rel="noopener"}，之前有一陣子文章寫不下去的時候，這個故事給了我很大的慰藉。它讓我知道，我要去做我力能所及的事情，即使還有很多我無能為力的事情。
+另外首頁的美術我是透過了我自己經常玩的幾款像素遊戲摸索出來的。每一款都是值得我推薦給大家的好遊戲跟好故事。特別想推薦的是 [Unreal Life](https://store.steampowered.com/app/1335560/?l=tchinese){:target="_blank" rel="noopener"}，之前有一陣子文章寫不下去的時候，這個故事給了我很大的慰藉。它讓我知道，我要去做我力所能及的事情，即使還有很多我無能為力的事情。
 
 光影跟季節變化是聯想到了最近在玩的[多洛可小鎮（DoroC Town）](https://store.steampowered.com/app/2285550/?l=tchinese){:target="_blank" rel="noopener"}。也是一個末世相關的故事，但它注重著「日常生活」與人與人之間的關係。我最喜歡關於卡莎的故事，在末日世界中，沒用的作物應該要被種植嗎？講太多的話就劇透了。
 
